@@ -1,0 +1,11 @@
+// SPDX-License-Identifier: Apache-2.0
+module veil
+
+record TlsVersion { major: u8 minor: u8 }
+record CertificateLimits { chain: usize bytes: usize }
+
+export function tlsVersionValid(version: TlsVersion): bool { return version.major == 1 as u8 && (version.minor == 2 as u8 || version.minor == 3 as u8) }
+export function certificateLimitsValid(limits: CertificateLimits): bool { return limits.chain > 0 as usize && limits.chain <= 16 as usize && limits.bytes > 0 as usize && limits.bytes <= 16777216 as usize }
+export function tlsPortValid(port: u16): bool { return port > 0 as u16 && port <= 65535 as u16 }
+export function hostnameLengthValid(length: usize): bool { return length > 0 as usize && length <= 253 as usize }
+export function handshakeTimeoutValid(milliseconds: u64): bool { return milliseconds >= 100 as u64 && milliseconds <= 300000 as u64 }
