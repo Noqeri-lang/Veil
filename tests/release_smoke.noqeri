@@ -1,0 +1,8 @@
+// SPDX-License-Identifier: Apache-2.0
+module veil_test
+
+export function veilSmoke(): bool {
+    let version = TlsVersion { major: 1 as u8 minor: 3 as u8 }
+    let limits = CertificateLimits { chain: 3 as usize bytes: 65536 as usize }
+    return tlsVersionValid(version) && certificateLimitsValid(limits) && tlsPortValid(443 as u16) && hostnameLengthValid(11 as usize) && handshakeTimeoutValid(10000 as u64)
+}
